@@ -15,6 +15,8 @@ please take a look at related PRs and issues and see if the change affects you.
 
 ## [Unreleased]
 
+- Documented `RegExMatch` options (`ignore_case`, `multiline`, `re_flags`,
+  `str_repr`) in the grammar docs ([#39]).
 - Added support for Python 3.14.
 - Added type hints to all public API modules
   (``arpeggio/__init__.py``, ``peg.py``, ``cleanpeg.py``, ``export.py``).
@@ -95,6 +97,7 @@ please take a look at related PRs and issues and see if the change affects you.
   ([#124]). Thanks @smurfix for the fix.
 
 [#125]: https://github.com/textX/Arpeggio/issues/125
+[#39]: https://github.com/textX/Arpeggio/issues/39
 [#124]: https://github.com/textX/Arpeggio/pull/124
 [#123]: https://github.com/textX/Arpeggio/discussions/123
 [#101]: https://github.com/textX/Arpeggio/issues/101

@@ -153,6 +153,58 @@ You can navigate and analyze parse tree or transform it using visitor pattern to
 some more usable form (see [Semantic analysis - Visitors](semantics.md#visitors))
 
 
+### Regex matches
+
+A regex match is created with `RegExMatch` (usually imported as `_`). Its
+optional arguments control how the pattern is compiled and how the match is
+shown in error messages and parse trees:
+
+- `ignore_case` (`True` or `False`) - match the pattern case-insensitively or
+  case-sensitively. When it is not given, the `ignore_case` setting of the
+  parser is used (see [Parser configuration](configuration.md)).
+- `multiline` (`True` or `False`) - allow `.` to match newline characters.
+  `True` adds the `re.DOTALL` flag and `False` removes it. When it is not
+  given, `re_flags` is used unchanged.
+- `re_flags` - flags passed to Python's `re.compile`. The default is
+  `re.MULTILINE`. `ignore_case` and `multiline` add or remove their flag on top
+  of these flags.
+- `str_repr` - text used to represent the match in error messages and in the
+  parse tree. The default is the pattern itself.
+
+For example, a C-style comment can span multiple lines when `multiline=True` is
+set:
+
+```python
+from arpeggio import ParserPython, RegExMatch
+
+
+def comment():
+    return RegExMatch(r"/\*.*\*/", multiline=True)
+
+
+parser = ParserPython(comment, skipws=False)
+parser.parse("/* first line\nsecond line */")
+```
+
+The same result is obtained by passing the `re.DOTALL` flag explicitly:
+
+```python
+import re
+
+
+def comment():
+    return RegExMatch(r"/\*.*\*/", re_flags=re.DOTALL)
+```
+
+`ignore_case=True` forces case-insensitive matching even when the parser is
+case-sensitive. A custom `str_repr` can give a shorter name for the match:
+
+```python
+def keyword():
+    return RegExMatch(r"yes", ignore_case=True, str_repr="YES")
+```
+
+
 ### Overriding of special rule classes
 
 As we noted above some parsing rules are mapped to Python types (`Sequence` to

@@ -841,12 +841,13 @@ class RegExMatch(Match):
             It will be used to create regular expression using re.compile.
         ignore_case(bool): If case insensitive match is needed.
             Default is None to support propagation from global parser setting.
-        multiline(bool): allow regex to works on multiple lines
-            (re.DOTALL flag). Default is None to support propagation from
-            global parser setting.
+        multiline(bool): If True, allow the regex to match on multiple lines
+            by adding the re.DOTALL flag. If False, remove the re.DOTALL flag.
+            Default is None, which keeps re_flags as is.
         str_repr(str): A string that is used to represent this regex.
-        re_flags: flags parameter for re.compile if neither ignore_case
-            or multiple are set.
+        re_flags: Flags passed to re.compile. Default is re.MULTILINE.
+            ignore_case and multiline add or remove their flag on top of
+            these flags.
 
     """
 
